@@ -1,0 +1,6 @@
+{
+  "name": "Varioline Intercool",
+  "description": "Engineering commercial and household refrigeration solutions designed for performance, reliability, and lowest total cost of ownership.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
