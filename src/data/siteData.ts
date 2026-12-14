@@ -1,14 +1,17 @@
+const BASE = import.meta.env.BASE_URL || "/";
+const asset = (p: string) => `${BASE}${p.replace(/^\//, "")}`;
+
 export const ASSETS = {
-  logoLight: "/assets/aistudio/varioline-Logo_a63cb735.png",
-  logoFooter: "/assets/aistudio/varioline-Logo_a63cb735.png",
+  logoLight: asset("assets/aistudio/varioline-Logo_a63cb735.png"),
+  logoFooter: asset("assets/aistudio/varioline-Logo_a63cb735.png"),
   heroVideo: "https://variolineintercool.com/wp-content/uploads/2019/02/cover-video.mp4",
   // Generated high-resolution editorial imagery (Phase 1)
-  heroSupermarket: "/src/assets/images/hero_supermarket_refrigeration_1797170707741.jpg",
-  heroManufacturing: "/src/assets/images/hero_manufacturing_facility_1797170667425.jpg",
-  heroHospitality: "/src/assets/images/hero_commercial_hospitality_1797170663440.jpg",
-  aboutLab: "/src/assets/images/about_precision_engineering_1797170670932.jpg",
-  sustainabilityFacility: "/src/assets/images/sustainability_eco_cooling_1797170662301.jpg",
-  servicesTechnician: "/src/assets/images/services_vserve_technician_1797170664497.jpg",
+  heroSupermarket: asset("src/assets/images/hero_supermarket_refrigeration_1797170707741.jpg"),
+  heroManufacturing: asset("src/assets/images/hero_manufacturing_facility_1797170667425.jpg"),
+  heroHospitality: asset("src/assets/images/hero_commercial_hospitality_1797170663440.jpg"),
+  aboutLab: asset("src/assets/images/about_precision_engineering_1797170670932.jpg"),
+  sustainabilityFacility: asset("src/assets/images/sustainability_eco_cooling_1797170662301.jpg"),
+  servicesTechnician: asset("src/assets/images/services_vserve_technician_1797170664497.jpg"),
   // Verified corporate assets from variolineintercool.com
   officialAboutHero: "https://variolineintercool.com/wp-content/uploads/2020/06/var-img-n2.jpg",
   officialGlobalMap: "https://variolineintercool.com/wp-content/uploads/2020/05/maps.png",

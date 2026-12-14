@@ -1,5 +1,22 @@
 import React, { createContext, useContext, useEffect, useState, useCallback } from "react";
 
+const RAW_BASE = import.meta.env.BASE_URL || "/";
+const BASE_PREFIX = RAW_BASE.endsWith("/") ? RAW_BASE.slice(0, -1) : RAW_BASE;
+
+function stripBase(pathname: string): string {
+  if (BASE_PREFIX && pathname.startsWith(BASE_PREFIX)) {
+    const rest = pathname.slice(BASE_PREFIX.length);
+    return rest.startsWith("/") ? rest : `/${rest}`;
+  }
+  return pathname || "/";
+}
+
+function withBase(to: string): string {
+  if (!BASE_PREFIX) return to;
+  if (to.startsWith("/")) return `${BASE_PREFIX}${to}`;
+  return `${BASE_PREFIX}/${to}`;
+}
+
 interface RouterContextValue {
   pathname: string;
   search: string;
@@ -14,14 +31,14 @@ const RouterContext = createContext<RouterContextValue>({
 
 export function RouterProvider({ children }: { children: React.ReactNode }) {
   const [locationState, setLocationState] = useState(() => ({
-    pathname: window.location.pathname || "/",
+    pathname: stripBase(window.location.pathname || "/"),
     search: window.location.search || "",
   }));
 
   useEffect(() => {
     const onPopState = () => {
       setLocationState({
-        pathname: window.location.pathname || "/",
+        pathname: stripBase(window.location.pathname || "/"),
         search: window.location.search || "",
       });
       window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
@@ -31,10 +48,11 @@ export function RouterProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const navigate = useCallback((to: string) => {
-    const url = new URL(to, window.location.origin);
+    const targetPath = to.startsWith("http") ? to : withBase(to);
+    const url = new URL(targetPath, window.location.origin);
     window.history.pushState({}, "", url.pathname + url.search + url.hash);
     setLocationState({
-      pathname: url.pathname,
+      pathname: stripBase(url.pathname),
       search: url.search,
     });
     if (url.hash) {
@@ -66,7 +84,7 @@ export function Link({ to, onClick, children, ...rest }: LinkProps) {
   const { navigate } = useRouter();
   return (
     <a
-      href={to}
+      href={withBase(to)}
       onClick={(e) => {
         if (onClick) onClick(e);
         if (
